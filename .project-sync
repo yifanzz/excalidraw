@@ -1,9 +1,8 @@
 # Managed by project-sync (~/code/project-sync/docs/design-brief.md).
 # docs_commit = the templates-repo commit this baseline came from.
 # Removing a file from managed: opts it out — project-sync stops touching it.
-docs_commit: 33a8a5cfda99ba0566e1166fe463aac312f3251d
+docs_commit: c4c826f1d8457d36b090fa06a4e198a58092e2d4
 managed:
     - .claude/settings.json
     - .githooks/pre-commit
-    - CLAUDE.md
     - WORK_LOG.md
