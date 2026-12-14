@@ -1,0 +1,11 @@
+#!/bin/sh
+# launchd launcher for co.yifan.excalidraw: serves the production build of
+# excalidraw-app. Named after the job so macOS lists the background item as
+# "excalidraw", not the interpreter (local-services skill, launchd rules).
+
+NODE_BIN="$HOME/.local/share/fnm/aliases/default/bin"
+EXCALIDRAW_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+
+# Loopback only; the tailnet reaches it through `tailscale serve --tcp 8170`
+# (local-services skill: never bind all interfaces).
+exec "$NODE_BIN/npx" serve "$EXCALIDRAW_DIR/excalidraw-app/build" -l tcp://127.0.0.1:8170
